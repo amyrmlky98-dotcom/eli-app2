@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --eli-canvas: #faf7f2;
+  --eli-surface: #ffffff;
+  --eli-sidebar: #f4eee4;
+  --eli-sand: #f0eae0;
+  --eli-sand-hover: #e7dfd2;
+  --eli-border: #e4dcd0;
+  --eli-espresso: #231e1a;
+  --eli-taupe: #6f655c;
+  --eli-amber: #b85028;
+  --eli-amber-hover: #9f421f;
+  --eli-amber-tint: #f9ebe4;
+}
+
+.dark {
+  --eli-canvas: #14110f;
+  --eli-surface: #1e1916;
+  --eli-sidebar: #181411;
+  --eli-sand: #27211d;
+  --eli-sand-hover: #322b26;
+  --eli-border: #332c27;
+  --eli-espresso: #f3ede5;
+  --eli-taupe: #aea398;
+  --eli-amber: #d4693f;
+  --eli-amber-hover: #e0784e;
+  --eli-amber-tint: #352119;
+}
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--eli-canvas);
+  --color-surface: var(--eli-surface);
+  --color-sidebar: var(--eli-sidebar);
+  --color-sand: var(--eli-sand);
+  --color-sand-hover: var(--eli-sand-hover);
+  --color-border-warm: var(--eli-border);
+  --color-espresso: var(--eli-espresso);
+  --color-taupe: var(--eli-taupe);
+  --color-amber-warm: var(--eli-amber);
+  --color-amber-warm-hover: var(--eli-amber-hover);
+  --color-amber-tint: var(--eli-amber-tint);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--eli-canvas);
+    color: var(--eli-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--eli-border) transparent;
+  }
+}
+
+@keyframes eli-cursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes eli-cinema-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eli-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eli-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.76;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes eli-neon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(245, 158, 11, 0.75),
+      0 0 18px rgba(229, 135, 91, 0.75),
+      0 0 38px rgba(184, 80, 40, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(251, 191, 36, 0.95),
+      0 0 28px rgba(245, 158, 11, 0.92),
+      0 0 54px rgba(201, 93, 51, 0.78);
+  }
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  margin-inline-start: 3px;
+  background-color: var(--eli-amber);
+  border-radius: 1px;
+  animation: eli-cursor 0.9s infinite ease-in-out;
+}
+
+.animate-eli-cinema-in {
+  animation: eli-cinema-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eli-fade-up {
+  animation: eli-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eli-fade-up-delay {
+  animation: eli-fade-up 0.65s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eli-fade-up-late {
+  animation: eli-fade-up 0.7s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eli-glow {
+  animation: eli-glow-breathe 6s ease-in-out infinite;
+}
+
+@keyframes eli-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-eli-drawer-in {
+  animation: eli-drawer-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes eli-dropdown-down {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-eli-dropdown-down {
+  animation: eli-dropdown-down 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eli-neon-cta {
+  animation: eli-neon-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-cursor {
+    animation: none;
+    opacity: 0.7;
+  }
+  .animate-eli-cinema-in,
+  .animate-eli-fade-up,
+  .animate-eli-fade-up-delay,
+  .animate-eli-fade-up-late,
+  .animate-eli-glow,
+  .animate-eli-drawer-in,
+  .animate-eli-dropdown-down,
+  .eli-neon-cta {
+    animation: none;
+  }
+}

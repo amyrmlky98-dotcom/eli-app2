@@ -1,0 +1,6 @@
+{
+  "name": "رفیق",
+  "description": "چت‌بات هوش مصنوعی فارسی‌زبان «رفیق» با پاسخ‌های لحظه‌ای (Streaming) متصل به Gemini API و سورس‌کد کامل اندروید Kotlin و Jetpack Compose.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
